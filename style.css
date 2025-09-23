@@ -1,0 +1,151 @@
+/* general */
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+     background-color: #504949;
+    margin: 0;
+    padding: 0;
+    background-image: url("");
+  }
+  
+
+  h1, h2, h3 {
+    cursor: pointer;
+    text-align: center;
+    margin-top: 20px;
+    font-family: 'Arial', sans-serif;
+    font-weight: bold;
+    color: #0d6efd;
+    transition: color 0.3s ease;
+  }
+  
+  a {
+    text-decoration: none;
+    
+  }
+  
+  h1:hover, h2:hover, h3:hover, a:hover {
+    color: #007bff; 
+  }
+  
+  p {
+    font-size: 1.1em;
+ 
+  }
+  
+  /* cards pages jouers, clubs*/
+  
+.card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  border-radius: 12px;
+}
+
+.card-body{
+  background-color: #000000;
+  color: #ffffff;
+}
+
+
+.card:hover {
+  transform: scale(1.03);
+  box-shadow: 0px 8px 20px rgba(0,0,0,0.2);
+}
+
+.btn-primary {
+  background-color: #0d6efd;
+  border: none;
+  border-radius: 20px;
+}
+
+.btn-primary:hover {
+  background-color: #084298;
+}
+
+
+
+.row.g-4 {
+  align-items: flex-start; 
+}
+
+.card-img-top {
+  height: 450px;
+  width: 100%;
+  object-fit: cover;
+  padding: 50px;
+}
+
+
+
+
+ /* pages index */
+
+.titre-index{
+  color: rgb(55, 251, 0);
+}
+
+
+.h1index{
+  font-size: 50px;
+  color: rgb(55, 251, 0);
+}
+
+
+.img-sponsor{
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  padding: 10px;
+}
+
+
+.index{
+  color: #000000;
+}
+
+
+.img-sponsor {
+  max-height: 60px;
+  object-fit: contain;
+  
+}
+
+.img-actualite{
+  height: 400px;
+  width: 100%;
+  object-fit: cover;
+  padding: 10px;
+}
+
+
+
+ /* galerie */
+.card-img-galerie{
+  height: 450px;
+  width: 100%;
+  object-fit: cover;
+  padding: 50px;
+}
+
+
+ /* footer */
+
+footer{
+
+  bottom: 0;
+}
+
+
+.img-instagram{
+  height: 50px;
+  
+}
+
+.img-facebook{
+  height: 50px;
+  
+}
+
+.img-youtube{
+  height: 50px;
+  
+}
