@@ -15,6 +15,8 @@ $response = curl_exec($ch);
 curl_close($ch);
 
 $equipes = json_decode($response, true);
+
+
 ?>
 
 
@@ -62,12 +64,12 @@ $equipes = json_decode($response, true);
     <?php foreach ($equipes as $e): ?>
       <div class="col-md-4">
         <div class="card h-100 shadow text-center">
-          <img src="<?= htmlspecialchars($e['logo']) ?>" class="card-img-top p-3" alt="<?= htmlspecialchars($e['nom']) ?>">
+          <img src="<?= $e['logo'] ?>" class="card-img-top p-3" alt="<?= $e['nom'] ?>">
           <div class="card-body">
-            <h5 class="card-title"><?= htmlspecialchars($e['nom']) ?></h5>
-            <p><strong>Division :</strong> <?= htmlspecialchars($e['division']) ?></p>
-            <p><strong>Création :</strong> <?= htmlspecialchars($e['creation']) ?></p>
-            <p><strong>Localisation :</strong> <?= htmlspecialchars($e['localisations']) ?></p>
+            <h5 class="card-title"><?= $e['nom'] ?></h5>
+            <p><strong>Division :</strong> <?= $e['division'] ?></p>
+            <p><strong>Création :</strong> <?= $e['creation'] ?></p>
+            <p><strong>Localisation :</strong> <?=$e['localisations'] ?></p>
           </div>
         </div>
       </div>

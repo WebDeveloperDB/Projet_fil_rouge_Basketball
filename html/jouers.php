@@ -67,11 +67,11 @@ $joueurs = json_decode($response, true);
       <div class="col-md-4">
         <div class="card h-100 shadow mb-4">
           <div class="card-body text-center">
-            <h5 class="card-title"><?= htmlspecialchars($j['nom']) ?></h5>
-            <p><strong>Position :</strong> <?= htmlspecialchars($j['position']) ?></p>
-            <p><strong>No :</strong> <?= htmlspecialchars($j['No']) ?></p>
-            <p><strong>Taille :</strong> <?= htmlspecialchars($j['taille']) ?> m</p>
-            <p><strong>Poids :</strong> <?= htmlspecialchars($j['poid']) ?> kg</p>
+            <h5 class="card-title"><?= $j['nom'] ?></h5>
+            <p><strong>Position :</strong> <?= $j['position'] ?></p>
+            <p><strong>No :</strong> <?= $j['No'] ?></p>
+            <p><strong>Taille :</strong> <?= $j['taille'] ?> m</p>
+            <p><strong>Poids :</strong> <?= $j['poid'] ?> kg</p>
             <p><strong>Anciens clubs :</strong> <?= implode(", ", $j['ancien_club']) ?></p>
           </div>
         </div>
