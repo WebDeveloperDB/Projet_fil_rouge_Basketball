@@ -1,8 +1,11 @@
 <?php
 
-$ch = curl_init();
+$url = "https://filrouge.uha4point0.fr/V2/basketball/equipes";
 
-curl_setopt($ch, CURLOPT_URL, "https://filrouge.uha4point0.fr/V2/basketball/equipes");
+
+$ch = curl_init($url);
+
+
 curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
 
 
@@ -15,6 +18,9 @@ $equipes = json_decode($response, true);
 
 
 ?>
+
+
+
 
 
 <!DOCTYPE html>

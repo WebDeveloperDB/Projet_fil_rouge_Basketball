@@ -1,9 +1,10 @@
 <?php
 
-// initialisiert curl
-$ch = curl_init();
+$url = "https://filrouge.uha4point0.fr/V2/basketball/joueurs";
 
-curl_setopt($ch, CURLOPT_URL, "https://filrouge.uha4point0.fr/V2/basketball/joueurs");
+// initialisiert curl
+$ch = curl_init($url);
+
 // optionen setzen
 curl_setopt($ch, CURLOPT_RETURNTRANSFER, true); // antwort als String zurück
 
