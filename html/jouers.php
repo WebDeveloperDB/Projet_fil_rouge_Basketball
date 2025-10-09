@@ -1,22 +1,25 @@
 <?php
 
+
+// die api liefert json
 $url = "https://filrouge.uha4point0.fr/V2/basketball/joueurs";
 
-// initialisiert curl
+// initialisiert curl anruf, die url wird hier registriert
 $ch = curl_init($url);
 
 // optionen setzen
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true); // antwort als String zurück
+// antwort als String zurück in $response
+curl_setopt($ch, CURLOPT_RETURNTRANSFER, true); 
 
 
-// anfrage ausführen
+// anfrage ausführen, die http anfrage senden, enthält danach den text der antwort "id": 1, "nom": "nom"
 $response = curl_exec($ch);
 
 
 // verbindung schließen
 curl_close($ch);
 
-// json in Array umwandeln
+// json in Array umwandeln, mit true bekommt man assoziative arrays 
 $joueurs = json_decode($response, true);
 ?>
 
@@ -29,7 +32,7 @@ $joueurs = json_decode($response, true);
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Nos Joueurs - Basket Universitaire de Haut-Alsace</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"> 
   <link rel="stylesheet" href="../style.css">
 </head>
 
@@ -67,18 +70,36 @@ $joueurs = json_decode($response, true);
       <div class="col-md-4">
         <div class="card h-100 shadow mb-4">
           <div class="card-body text-center">
-            <h5 class="card-title"><?= $j['nom'] ?></h5>
-            <p><strong>Position :</strong> <?= $j['position'] ?></p>
-            <p><strong>No :</strong> <?= $j['No'] ?></p>
-            <p><strong>Taille :</strong> <?= $j['taille'] ?> m</p>
-            <p><strong>Poids :</strong> <?= $j['poid'] ?> kg</p>
-            <p><strong>Anciens clubs :</strong> <?= implode(", ", $j['ancien_club']) ?></p>
+            <div class="card player-card h-100 mb-3" data-player-id="<?= htmlspecialchars($j['id']) ?>"></div>
+            <h5 class="card-title"><?= htmlspecialchars($j['nom']) ?></h5>
+            <p><strong>Position :</strong> <?= htmlspecialchars($j['position']) ?></p>
+            <p><strong>No :</strong> <?= htmlspecialchars($j['No']) ?></p>
+            <p><strong>Taille :</strong> <?= htmlspecialchars($j['taille']) ?> m</p>
+            <p><strong>Poids :</strong> <?= htmlspecialchars($j['poid']) ?> kg</p>
+            <p><strong>Anciens clubs :</strong> <?= htmlspecialchars(implode(", ", $j['ancien_club'])) ?></p>  <!-- // implode verbindet die array elemente zu einem string mit ", " als trennzeichen -->
           </div>
         </div>
       </div>
     <?php endforeach; ?>
   </div>
 </main>
+
+
+
+<!-- Modal pour afficher les clubs -->
+<div class="modal fade" id="clubsModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content bg-dark text-white">
+      <div class="modal-header">
+        <h5 class="modal-title">Clubs du joueur</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body" id="clubs-modal-body"></div>
+    </div>
+  </div>
+</div>
+
+
 
 <footer class="bg-dark text-white text-center py-3 mt-5">
   <p>&copy;2025 Basket Haut-Alsace | Mentions légales | 
@@ -90,10 +111,8 @@ $joueurs = json_decode($response, true);
 
 
 
-
-
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
+<script src="../js/jouers.js"></script>
 
 </body>
 </html>

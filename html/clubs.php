@@ -63,13 +63,13 @@ $equipes = json_decode($response, true);
   <div class="row g-4">
     <?php foreach ($equipes as $e): ?>
       <div class="col-md-4">
-        <div class="card h-100 shadow text-center">
-          <img src="<?= $e['logo'] ?>" class="card-img-top p-3" alt="<?= $e['nom'] ?>">
+        <div class="card h-100 shadow text-center club-card" data-club-id="<?= htmlspecialchars($e['id']) ?>">
+          <img src="<?= htmlspecialchars($e['logo']) ?>" class="card-img-top p-3" alt="<?= htmlspecialchars($e['nom']) ?>">
           <div class="card-body">
-            <h5 class="card-title"><?= $e['nom'] ?></h5>
-            <p><strong>Division :</strong> <?= $e['division'] ?></p>
-            <p><strong>Création :</strong> <?= $e['creation'] ?></p>
-            <p><strong>Localisation :</strong> <?=$e['localisations'] ?></p>
+            <h5 class="card-title"><?= htmlspecialchars($e['nom']) ?></h5>
+            <p><strong>Division :</strong> <?= htmlspecialchars($e['division']) ?></p>
+            <p><strong>Création :</strong> <?= htmlspecialchars($e['creation']) ?></p>
+            <p><strong>Localisation :</strong> <?= htmlspecialchars($e['localisations']) ?></p>
           </div>
         </div>
       </div>
@@ -77,6 +77,25 @@ $equipes = json_decode($response, true);
   </div>
 </div>
 </main>
+
+
+
+<!-- Modal pour afficher les jouers -->
+<div class="modal fade" id="playersModals" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content bg-dark text-white">
+      <div class="modal-header">
+        <h5 class="modal-title">Joueurs</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body" id="modal-body-content">
+       
+      </div>
+    </div>
+  </div>
+</div>
+
+
 
 <footer class="bg-dark text-white text-center py-3 mt-5">
   <p>&copy;2025 Basket Haut-Alsace | Mentions légales | 
@@ -87,7 +106,12 @@ $equipes = json_decode($response, true);
 </footer>
 
 
+
+
+
+
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../js/clubs.js"></script>
 </body>
 </html>
 
