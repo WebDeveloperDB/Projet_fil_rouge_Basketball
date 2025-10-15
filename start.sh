@@ -1,7 +1,7 @@
 # hier legen wir die wichtigsten Pfade fest
 GIT_REPO=ssh://git@git.uha4point0.fr:22222/UHA40/fil-rouge-2024/4.0.1/bajram-dzaferi.git 
-SSH_KEY="/home/uha/.ssh/id_rsa"  # privater ssh schlüssel fur authentifizierung um sich bei gitlab anzumelden
-TEMP_PATH="~/tmp/bajram-dzaferi" # temporärer ordner in den zuerst geklont wird, wird dann später verschoben
+SSH_KEY="/home/uha40/.ssh/id_rsa"  # privater ssh schlüssel fur authentifizierung um sich bei gitlab anzumelden
+TEMP_PATH="/tmp/bajram-dzaferi" # temporärer ordner in den zuerst geklont wird, wird dann später verschoben
 XAMPP_PATH="/opt/lampp"  # pfad wo xampp auf den schul server instaliert ist
 DEPLOY_PATH="$XAMPP_PATH/htdocs/Projet_fil_rouge_Basketball"  # hier liegt dann das projekt auf server von der schule
 
@@ -25,10 +25,10 @@ DEPLOY_PATH="$XAMPP_PATH/htdocs/Projet_fil_rouge_Basketball"  # hier liegt dann 
 
 # wenn der projektordner bereits existiert und ein git repository enthält, fragt das script ob eine aktualisierung mit git pull gemacht werden soll
 # bei y ruft git pull auf und aktualisiert das projekt, bei n script wird ohne anderung beendet
-if [ -d "$DEPLOY_PATH/.git" ]; then  # -d uberpruft ob das verzeichnis existiert, $DEPLOY_PATH/.git ist der pfad zu dem versteckten .git ordner im projekt
+if [ -d "$DEPLOY_PATH" ]; then  # -d uberpruft ob das verzeichnis existiert, $DEPLOY_PATH/.git ist der pfad zu dem versteckten .git ordner im projekt
   echo "Le projet existe déjà dans $DEPLOY_PATH."
   read -r -p "Souhaitez-vous le mettre à jour avec git pull ? (y/n) " reply
-  if [[ "$reply" = "y" ]]; then
+  if [ "$reply" = "y" ]; then
     cd "$DEPLOY_PATH" || exit 1   # wechselt ins projektverzeichnis bei fehler exit
     echo "Mise à jour du dépôt..."
     if ! GIT_SSH_COMMAND="ssh -i $SSH_KEY -o IdentitiesOnly=yes" git pull; then     # mit  diesem ssh schlüssel bei gitlab einloggen und pull ausführen
@@ -36,6 +36,7 @@ if [ -d "$DEPLOY_PATH/.git" ]; then  # -d uberpruft ob das verzeichnis existiert
       exit 1
     else
       echo "Mise à jour réussie."
+      exit 0
     fi
     cd - >/dev/null # danach ohne ausgabe an den vorherigen ort zuruck
   else
@@ -58,15 +59,15 @@ fi
 # if ! sudo mkdir -p "$(dirname "$DEPLOY_PATH")"; then
  # echo "Impossible de créer le dossier parent."
  # exit 1
-#fi
+#fi cd Doculents sh start.sh
 
 
-#if ! sudo mv "$TEMP_PATH" "$DEPLOY_PATH"; then
-#  echo "Échec du déplacement vers $DEPLOY_PATH"
- # exit 1
-#else
- # echo "Copie réussie."
-#fi
+if ! sudo mv "$TEMP_PATH" "$DEPLOY_PATH"; then
+ echo "Échec du déplacement vers $DEPLOY_PATH"
+  exit 1
+else
+  echo "Copie réussie."
+fi
 
 
 # startet xammp server
