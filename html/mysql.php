@@ -34,12 +34,13 @@ try {
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);  // fehler anzeigen 
 
 
-    // tabellen erstellen
+    // tabellen loschen wenn sie existieren
     $pdo->exec("DROP TABLE IF EXISTS joueur_ancien_club");
     $pdo->exec("DROP TABLE IF EXISTS anciens_clubs");
     $pdo->exec("DROP TABLE IF EXISTS joueurs");
     $pdo->exec("DROP TABLE IF EXISTS equipes");
 
+    // tabellen erstellen
     $pdo->exec("
         CREATE TABLE equipes (
             id INT PRIMARY KEY,
@@ -71,7 +72,7 @@ try {
         )
     ");
 
-    // ON DELETE CASCADE löscht verknüpfungen automatisch wenn spieler gelöscht wird
+    // ON DELETE CASCADE wenn du man ein spieler löschst verschwinden automatisch seine verknüpfungen
     $pdo->exec("
         CREATE TABLE joueur_ancien_club (
             joueur_id INT NOT NULL,
@@ -97,7 +98,7 @@ try {
     echo "Données API chargées.\n";
 
     // equipes einfügen
-    // mit prepare() werde api werte  nicht roh ins sql geklebt, deswegen in values erstmal nur placeholder schutz vor sql injection
+    // mit prepare() werden api werte  nicht roh(brut) ins sql geklebt, deswegen in values erstmal nur placeholder schutz vor sql injection
     $stmtEquipe = $pdo->prepare("
         INSERT INTO equipes (id, nom, localisations, division, creation, logo)
         VALUES (:id, :nom, :loc, :div, :crea, :logo)  
@@ -117,20 +118,20 @@ try {
     echo "Équipes ajoutées.\n";
 
     // jouers + anciens_clubs
-
     $stmtJoueur = $pdo->prepare("
         INSERT INTO joueurs (id, nom, position, No, taille, poid, equipe_id)
         VALUES (:id, :nom, :pos, :no, :taille, :poid, :equipe)
     ");
 
-    $stmtAncien = $pdo->prepare("INSERT IGNORE INTO anciens_clubs (nom) VALUES (:nom)");
+    $stmtAncien = $pdo->prepare("INSERT IGNORE INTO anciens_clubs (nom) VALUES (:nom)"); // mit insert ignore das keine fehlermeldung kommt wenn der club schon existiert. mysql ignoriert doppelte einträge
     $stmtLink   = $pdo->prepare("
         INSERT INTO joueur_ancien_club (joueur_id, ancien_club_id)
         VALUES (:joueur_id, :ancien_club_id)
     ");
 
+    // spieler durchlaufen
     foreach ($joueursData as $j) {
-        // spieler
+        // spieler in die tabelle joueurs eingefügen
         $stmtJoueur->execute([
             ':id' => $j['id'],
             ':nom' => $j['nom'],
@@ -141,16 +142,26 @@ try {
             ':equipe' => $j['equipe'],
         ]);
 
-        // anciens_clubs
+        //  prüfen ob dieser spieler überhaupt alte clubs hat, es darff nicht leer sein und muss eine tabelle sein, wenn das, zutrifft gehen wir in foreach
+        // die logik des codes hier ist duplikate zu vermeiden 
         if (!empty($j['ancien_club']) && is_array($j['ancien_club'])) {
+            // wir gehen club für club durch die in der liste des aktuellen spielers stehen
             foreach ($j['ancien_club'] as $clubName) {
+                // wenn der club neu ist wird eingefügt, neue id auto increment. und wenn der club schon existiert kommt kein fehler wegen insert ignore es wird nur ignoriert
                 $stmtAncien->execute([':nom' => $clubName]);
-                // id des anciens clubs holen
+
+                // wenn ein neuer club eingefügt wurde liefert lastinsert seine neue id
                 $clubId = $pdo->lastInsertId();
+
+                // überprüft also war der club schon in der tabelle wenn ja er macht eine select, um die id dieses vorhandenen clubs aus der tabelle anciens_clubs zu holen
                 if ($clubId == 0) {
-                    // schon vorhanden id manuell holen
+                    // quote schützt den clubnamen vor sql injektion und setzt richtige quetes drum
+                    //query führt ein einfaches select aus
+                    //fetchColumn holt genau diese id die erste spalte der ersten zeile
                     $clubId = $pdo->query("SELECT id FROM anciens_clubs WHERE nom=" . $pdo->quote($clubName))->fetchColumn();
                 }
+
+                // hier wird die beziehung in joueur_ancien_club gespeichert. dafur brauchst man die korrekte id des clubs egal ob neue id oder schon da
                 $stmtLink->execute([
                     ':joueur_id' => $j['id'],
                     ':ancien_club_id' => $clubId,

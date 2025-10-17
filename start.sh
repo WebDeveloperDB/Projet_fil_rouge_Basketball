@@ -59,9 +59,10 @@ fi
 # if ! sudo mkdir -p "$(dirname "$DEPLOY_PATH")"; then
  # echo "Impossible de créer le dossier parent."
  # exit 1
-#fi cd Doculents sh start.sh
+#fi cd Documents sh start.sh
 
 
+#verschiebung vom temporaren verzeichnis in den zielordner opt/lampp/htdocs
 if ! sudo mv "$TEMP_PATH" "$DEPLOY_PATH"; then
  echo "Échec du déplacement vers $DEPLOY_PATH"
   exit 1

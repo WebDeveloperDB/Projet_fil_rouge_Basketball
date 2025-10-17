@@ -25,6 +25,11 @@
         <li class="nav-item"><a class="nav-link text-white" href="./html/calendrier.php">Classement</a></li>
         <li class="nav-item"><a class="nav-link text-white" href="./html/galerie.php">Galerie</a></li>
         <li class="nav-item"><a class="nav-link text-white" href="./html/contact.php">Contact</a></li>
+        <li class="nav-item"><a href="./html/mysql.php" class="nav-link text-white">Base de données réinitialiser</a></li>
+          
+        </a>
+</div>
+
       </ul>
       <form class="d-flex">
         <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
