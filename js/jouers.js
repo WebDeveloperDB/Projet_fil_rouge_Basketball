@@ -1,51 +1,44 @@
 console.log('jouers.js loaded');
+document.addEventListener("DOMContentLoaded", () => {
+    const playerCards = document.querySelectorAll(".player-card");
+    const modal = document.getElementById("clubsModal");
+    const modalBody = modal.querySelector(".modal-body");
 
+    // Wenn keine Spieler gefunden werden
+    if (playerCards.length === 0) {
+        console.warn("Aucune carte joueur trouvée dans la page.");
+        return;
+    }
 
-document.addEventListener('DOMContentLoaded', () => {
-  // 1) Selektoren
-  const cards = document.querySelectorAll('.player-card');
-  const modalBody = document.getElementById('clubs-modal-body');
-  const modalElement = document.getElementById('clubsModal');
-  const modal = new bootstrap.Modal(modalElement);
+    playerCards.forEach(card => {
+        card.addEventListener("click", () => {
+            const joueurId = card.dataset.id;
+            console.log("Joueur cliqué :", joueurId);
 
-  // 2) Klick-Handler für JEDE Spielerkarte
-  cards.forEach(card => {
-    card.addEventListener('click', async () => {
-      
-      // a) ID der angeklickten Karte
-      const playerId = card.getAttribute('data-player-id');
+            fetch(`./api_anciens_clubs_par_joueur.php?joueur_id=${joueurId}`)
+                .then(res => res.json())
+                .then(clubs => {
+                    modalBody.innerHTML = "";
 
-      // b) Alle Spieler laden
-      const res = await fetch('https://filrouge.uha4point0.fr/V2/basketball/equipes');
-      const joueurs = await res.json();
+                    if (!Array.isArray(clubs) || clubs.length === 0) {
+                        modalBody.innerHTML = "<p>Aucun ancien club trouvé.</p>";
+                    } else {
+                        modalBody.innerHTML = `
+                            <ul>
+                                ${clubs.map(c => `<li>${c}</li>`).join("")}
+                            </ul>
+                        `;
+                    }
 
-      // c) Diesen einen Spieler herausfiltern (gleiches Muster wie clubs.js)
-      const selection = joueurs.filter(j => String(j.id) === String(playerId));
-
-      // d) HTML aufbauen (IDENTISCHER Stil wie in clubs.js)
-      let html = `<h4>Clubs du joueur ${playerId}</h4>`;
-
-      if (selection.length === 0) {
-        html += `<p>CLub introuvable.</p>`;
-      } else {
-        selection.forEach(j => {
-          html += `
-            <div class="card bg-secondary mb-3">
-              <div class="card-body">
-                <h5 class="card-title">${club.nom}</h5>
-                <p><strong>Division :</strong> ${club.division}</p>
-                <p><strong>Localisation :</strong> ${club.localisations}</p>
-                <p><strong>Création :</strong> ${club.creation}</p>
-                <img src="${club.logo}" alt="logo ${club.nom}" style="max-width:150px;">
-              </div>
-            </div>
-          `;
+                    // Modal öffnen
+                    const modalInstance = new bootstrap.Modal(modal);
+                    modalInstance.show();
+                })
+                .catch(err => {
+                    console.error("Erreur API :", err);
+                    modalBody.innerHTML = "<p>Erreur lors du chargement.</p>";
+                    new bootstrap.Modal(modal).show();
+                });
         });
-      }
-
-      // e) Inhalt einsetzen & Modal öffnen
-      modalBody.innerHTML = html;
-      modal.show();
     });
-  });
 });

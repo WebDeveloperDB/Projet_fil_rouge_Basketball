@@ -150,7 +150,7 @@ try {
                 // wenn der club neu ist wird eingefügt, neue id auto increment. und wenn der club schon existiert kommt kein fehler wegen insert ignore es wird nur ignoriert
                 $stmtAncien->execute([':nom' => $clubName]);
 
-                // wenn ein neuer club eingefügt wurde liefert lastinsert seine neue id
+                // wenn ein neuer club eingefügt wurde liefert lastinsert seine neue id. und wenn der club schon existiert gibt lastinsertid 0 zuruck
                 $clubId = $pdo->lastInsertId();
 
                 // überprüft also war der club schon in der tabelle wenn ja er macht eine select, um die id dieses vorhandenen clubs aus der tabelle anciens_clubs zu holen

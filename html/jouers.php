@@ -70,7 +70,7 @@ $joueurs = json_decode($response, true);
       <div class="col-md-4">
         <div class="card h-100 shadow mb-4">
           <div class="card-body text-center">
-            <div class="card player-card h-100 mb-3" data-player-id="<?= htmlspecialchars($j['id']) ?>"></div>
+            <div class="player-card card h-100 mb-3" data-player-id="<?= htmlspecialchars($j['id']) ?>"></div>
             <h5 class="card-title"><?= htmlspecialchars($j['nom']) ?></h5>
             <p><strong>Position :</strong> <?= htmlspecialchars($j['position']) ?></p>
             <p><strong>No :</strong> <?= htmlspecialchars($j['No']) ?></p>
@@ -87,17 +87,19 @@ $joueurs = json_decode($response, true);
 
 
 <!-- Modal pour afficher les clubs -->
-<div class="modal fade" id="clubsModal" tabindex="-1">
-  <div class="modal-dialog modal-dialog-centered modal-lg">
-    <div class="modal-content bg-dark text-white">
+<!-- Modal pour anciens clubs -->
+<div class="modal fade" id="clubsModal" tabindex="-1" aria-labelledby="clubsModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
       <div class="modal-header">
-        <h5 class="modal-title">Clubs du joueur</h5>
-        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        <h5 class="modal-title" id="clubsModalLabel">Anciens clubs</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
       </div>
-      <div class="modal-body" id="clubs-modal-body"></div>
+      <div class="modal-body"></div>
     </div>
   </div>
 </div>
+
 
 
 

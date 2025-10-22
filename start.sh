@@ -4,6 +4,7 @@ SSH_KEY="/home/uha40/.ssh/id_rsa"  # privater ssh schlüssel fur authentifizieru
 TEMP_PATH="/tmp/bajram-dzaferi" # temporärer ordner in den zuerst geklont wird, wird dann später verschoben
 XAMPP_PATH="/opt/lampp"  # pfad wo xampp auf den schul server instaliert ist
 DEPLOY_PATH="$XAMPP_PATH/htdocs/Projet_fil_rouge_Basketball"  # hier liegt dann das projekt auf server von der schule
+BRANCH="PRO401-5"
 
 
 # prüft ob der xammp ordner existiert 
@@ -47,7 +48,7 @@ fi
 
 
 # wenn das projekt noch nicht existiert wird es neu aus dem gitlab repository geklont so wird beim ersten start das komplette projekt heruntergeladen
-if ! GIT_SSH_COMMAND="ssh -i $SSH_KEY -o IdentitiesOnly=yes" git clone "$GIT_REPO" "$TEMP_PATH"; then
+if ! GIT_SSH_COMMAND="ssh -i $SSH_KEY -o IdentitiesOnly=yes" git clone -b $BRANCH "$GIT_REPO" "$TEMP_PATH"; then
   echo "Échec du clonage depuis $GIT_REPO"
   exit 1
 else
