@@ -34,7 +34,7 @@ try {
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);  // fehler anzeigen 
 
 
-    // tabellen loschen wenn sie existieren
+    // tabellen erstellen
     $pdo->exec("DROP TABLE IF EXISTS joueur_ancien_club");
     $pdo->exec("DROP TABLE IF EXISTS anciens_clubs");
     $pdo->exec("DROP TABLE IF EXISTS joueurs");

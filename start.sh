@@ -4,7 +4,8 @@ SSH_KEY="/home/uha40/.ssh/id_rsa"  # privater ssh schlüssel fur authentifizieru
 TEMP_PATH="/tmp/bajram-dzaferi" # temporärer ordner in den zuerst geklont wird, wird dann später verschoben
 XAMPP_PATH="/opt/lampp"  # pfad wo xampp auf den schul server instaliert ist
 DEPLOY_PATH="$XAMPP_PATH/htdocs/Projet_fil_rouge_Basketball"  # hier liegt dann das projekt auf server von der schule
-BRANCH="PRO401-5"
+BRANCH="PRO401-9"
+
 
 
 # prüft ob der xammp ordner existiert 
@@ -80,4 +81,6 @@ else
   echo "Serveur démarré."
   echo "Accède à ton site ici : http://localhost/Projet_fil_rouge_Basketball/index.php"
 fi
+
+
 
