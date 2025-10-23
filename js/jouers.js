@@ -4,7 +4,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const modal = document.getElementById("clubsModal");
     const modalBody = modal.querySelector(".modal-body");
 
-    // Wenn keine Spieler gefunden werden
+    // wenn keine spieler gefunden werden
     if (playerCards.length === 0) {
         console.warn("Aucune carte joueur trouvée dans la page.");
         return;
@@ -12,7 +12,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     playerCards.forEach(card => {
         card.addEventListener("click", () => {
-            const joueurId = card.dataset.id;
+            const clubId = card.getAttribute('data-player-id');
             console.log("Joueur cliqué :", joueurId);
 
             fetch(`./api_anciens_clubs_par_joueur.php?joueur_id=${joueurId}`)
@@ -30,7 +30,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         `;
                     }
 
-                    // Modal öffnen
+                    // modal öffnen
                     const modalInstance = new bootstrap.Modal(modal);
                     modalInstance.show();
                 })

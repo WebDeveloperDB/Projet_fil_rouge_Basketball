@@ -1,5 +1,4 @@
 <?php
-// stellt die Verbindung zur datenbank her
 
 $host = 'localhost';
 $dbname = 'Basketball_database';

@@ -7,13 +7,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
     cards.forEach(card => {
         card.addEventListener("click", () => {
-            const clubId = card.dataset.id;
-
+            const clubId = card.getAttribute('data-club-id');
             // daten jetzt aus eigenen api holen
             fetch(`./api_joueurs_par_equipe.php?equipe_id=${clubId}`)
-                .then(res => res.json())
+                .then(res => res.json())   // js wandelt json in js array um
                 .then(joueurs => {
-                    modalBody.innerHTML = "";
+                    modalBody.innerHTML = "";  // loscht alten inhalt
                     if (joueurs.length === 0) {
                         modalBody.innerHTML = "<p>Aucun joueur trouvé.</p>";
                     } else {

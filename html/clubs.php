@@ -1,23 +1,11 @@
 <?php
 
-$url = "https://filrouge.uha4point0.fr/V2/basketball/equipes";
+include 'db.php'; // holt die pdo verbindung
 
-
-$ch = curl_init($url);
-
-
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-
-
-
-$response = curl_exec($ch);
-
-curl_close($ch);
-
-$equipes = json_decode($response, true);
-
-
+$stmt = $pdo->query("SELECT * FROM equipes");
+$equipes = $stmt->fetchAll(PDO::FETCH_ASSOC); // liest die zeilen aus der equipes und gibt sie als array zuruck
 ?>
+
 
 
 

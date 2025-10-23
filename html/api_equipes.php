@@ -7,7 +7,7 @@ include 'db.php';
 
 //aus tabelle equipes in mysql holen
 $stmt = $pdo->query("SELECT * FROM equipes");
-// holt alle zeilen das ergebniss aus variable stmt und wandelt es in array
+// holt alle zeilen aus equipes und wandelt es in array
 $equipes = $stmt->fetchAll(PDO::FETCH_ASSOC);
 // in json verwandeln das js lesen kann
 echo json_encode($equipes);
