@@ -4,7 +4,7 @@ SSH_KEY="/home/uha40/.ssh/id_rsa"  # privater ssh schlüssel fur authentifizieru
 TEMP_PATH="/tmp/bajram-dzaferi" # temporärer ordner in den zuerst geklont wird, wird dann später verschoben
 XAMPP_PATH="/opt/lampp"  # pfad wo xampp auf den schul server instaliert ist
 DEPLOY_PATH="$XAMPP_PATH/htdocs/Projet_fil_rouge_Basketball"  # hier liegt dann das projekt auf server von der schule
-BRANCH="PRO401-9"
+BRANCH="PRO401-10"
 
 
 
@@ -37,6 +37,8 @@ if [ -d "$DEPLOY_PATH" ]; then  # -d uberpruft ob das verzeichnis existiert, $DE
       echo "Échec de la mise à jour avec git pull."
       exit 1
     else
+    git fetch
+      git checkout "$BRANCH"
       echo "Mise à jour réussie."
       exit 0
     fi

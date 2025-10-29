@@ -27,38 +27,50 @@
 </header>
 
 <main class="container my-5">
-  <h1 class="text-center mb-4">Calendrier des matchs</h1>
 
-  <table class="table table-striped table-hover shadow">
-    <thead class="table-dark">
-      <tr>
-        <th>Date</th>
-        <th>Heure</th>
-        <th>Adversaire</th>
-        <th>Lieu</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>10/03/2025</td>
-        <td>18h30</td>
-        <td>Université de Strasbourg</td>
-        <td>Mulhouse</td>
-      </tr>
-      <tr>
-        <td>20/03/2025</td>
-        <td>20h00</td>
-        <td>Université de Colmar</td>
-        <td>Colmar</td>
-      </tr>
-      <tr>
-        <td>02/04/2025</td>
-        <td>19h00</td>
-        <td>Université de Bâle</td>
-        <td>Bâle (CH)</td>
-      </tr>
-    </tbody>
-  </table>
+<div class="container py-4">
+  <h1 class="text-center mb-4">Calendrier des Matchs</h1>
+
+  <!-- liste der spiele anzeigen -->
+  <div id="matchs-container" class="row g-3 mb-4"></div>
+
+  
+    <div class="card shadow p-4 ">
+      <h4 class="mb-3">Ajouter / Modifier un match</h4>
+        <form id="match-form" class="row g-3">
+          <input type="hidden" id="match-id">
+
+          <div class="col-md-6">
+            <label class="form-label">Équipe à domicile</label>
+            <input type="text" id="equipe_home" class="form-control" required>
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Équipe à l'extérieur</label>
+            <input type="text" id="equipe_away" class="form-control" required>
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Score domicile</label>
+            <input type="number" id="score_home" class="form-control">
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Score extérieur</label>
+            <input type="number" id="score_away" class="form-control">
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Date du match</label>
+            <input type="date" id="date_match" class="form-control" required>
+          </div>
+
+          <div class="col-12">
+            <button class="btn btn-primary">Enregistrer</button>
+          </div>
+        </form>
+    </div>
+  </div>
 </main>
 
 <footer class="bg-dark text-white text-center py-3 mt-5">
@@ -71,5 +83,6 @@
 
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../js/matchs.js"></script>
 </body>
 </html>

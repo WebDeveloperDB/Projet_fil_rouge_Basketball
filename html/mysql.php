@@ -39,6 +39,7 @@ try {
     $pdo->exec("DROP TABLE IF EXISTS anciens_clubs");
     $pdo->exec("DROP TABLE IF EXISTS joueurs");
     $pdo->exec("DROP TABLE IF EXISTS equipes");
+    $pdo->exec("DROP TABLE IF EXISTS matchs");
 
     // tabellen erstellen
     $pdo->exec("
@@ -80,6 +81,17 @@ try {
             PRIMARY KEY (joueur_id, ancien_club_id),
             FOREIGN KEY (joueur_id) REFERENCES joueurs(id) ON DELETE CASCADE,
             FOREIGN KEY (ancien_club_id) REFERENCES anciens_clubs(id) ON DELETE CASCADE   
+        )
+    ");
+
+    $pdo->exec("
+        CREATE TABLE matchs (
+            id INT AUTO_INCREMENT PRIMARY KEY,
+            equipe_home VARCHAR(100) NOT NULL,
+            equipe_away VARCHAR(100) NOT NULL,
+            score_home INT DEFAULT 0,
+            score_away INT DEFAULT 0,
+            date_match DATE NOT NULL
         )
     ");
 
