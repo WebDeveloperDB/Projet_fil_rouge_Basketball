@@ -42,7 +42,7 @@ function afficherMatchs() {
         `;
       });
 
-      // pagination anzeigen unterhalb der karten
+      
       // ageActuelle === 1 ? 'disabled' bedeutet wenn man auf page 1 ist dann button deaktivieren. und pageActuelle === totalPages deaktiviert button wenn man auf letze seite ist die existiert
       container.innerHTML += `
         <div class="text-center mt-4">
