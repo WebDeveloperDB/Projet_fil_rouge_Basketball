@@ -38,6 +38,8 @@ Chaque page JavaScript communique avec ces API grâce à la méthode **fetch()**
 ### Étapes générales
 
 1. Pour établir une connexion à la base de données :
+   Fichier mysql.php, lignes 3 et 4
+
    $rootUser = 'root';
    $rootPass = '';
 
