@@ -9,14 +9,14 @@ let totalPages = 1; // wie viel seiten es insgesamt gibt, wird später von der a
 
 function afficherMatchs() {
   
-  fetch(`../html/api_matchs.php?page=${pageActuelle}&limit=${limit}`) // page=${pageActuelle} sagt der api welche seite geladen werden soll. limit=${limit} sagt wie viele matches pro seite gezeigt werden sollen
-    .then(res => res.json())  // wandelt json in js array/objekt um
-    .then(data => {  // then wird erst ausgerufen wenn die daten da sind. data ist jetzt das objekt das die api geschickt hat
+  fetch(`../html/api_matchs.php?page=${pageActuelle}&limit=${limit}`) // frage daten. page=${pageActuelle} sagt der api welche seite geladen werden soll. limit=${limit} sagt wie viele matches pro seite gezeigt werden sollen
+    .then(res => res.json())  // nimmt die daten von php undwandelt json in js array/objekt um
+    .then(data => {  //data ist jetzt das objekt das die api geschickt hat 
     
       const matchs = data.matchs; // aus api_matchs.php datei alle matchs der aktuellen seite
       totalPages = data.totalPages; // aus api_matchs.php datei merkt sich wie viele seiten es insgesamt gibt
 
-      container.innerHTML = ""; // container leeren damit nichts doppelt angezeigt wird
+      container.innerHTML = ""; 
 
       if (matchs.length === 0) {
         container.innerHTML = `<p class="text-center text-muted">Aucun match trouvé.</p>`;
@@ -58,7 +58,7 @@ function afficherMatchs() {
 
 function pagePrecedente() {
   if (pageActuelle > 1) { // nur wenn wir nicht auf seite 1 sind kann man eine seite zuruck
-    pageActuelle--; k
+    pageActuelle--;
     afficherMatchs(); 
   }
 }
