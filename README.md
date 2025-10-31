@@ -37,12 +37,9 @@ Chaque page JavaScript communique avec ces API grâce à la méthode **fetch()**
 
 ### Étapes générales
 
-1. Modifier les accès DB dans `db.php` :
-   ```php
-   $host = 'SERVEUR_IP';
-   $dbname = 'Basketball_database';
-   $user = 'Bajram';
-   $pass = '123456';
+1. Pour établir une connexion à la base de données `
+$rootUser = 'root';
+$rootPass = ''; 
 
 2. Depuis la page d’accueil, il est possible de réinitialiser la base à tout moment :  <a href="./html/mysql.php" class="nav-link text-white">Base de données réinitialiser</a>
 
