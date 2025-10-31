@@ -19,7 +19,7 @@ $method = $_SERVER['REQUEST_METHOD'];
                 $id = (int)$_GET['id'];  // id in integer umwandeln
 
                 $stmt = $pdo->prepare("SELECT * FROM matchs WHERE id = ?"); 
-                $stmt->execute([$id]); // setzt den konkreten wert für ? platzhalte oben ein hier id
+                $stmt->execute([$id]); // setzt den konkreten wert für ?sicherheit platzhalte oben ein hier id 
 
                 $match = $stmt->fetch(PDO::FETCH_ASSOC); // holt die daten aus der datenbank und gibt sie als array zuruck
                 echo json_encode($match ?: []); // wenn $match leer ist gib leeres array zurück statt null
@@ -27,19 +27,19 @@ $method = $_SERVER['REQUEST_METHOD'];
             }
 
             // ansonsten normale pagination
-            $page = isset($_GET['page']) ? (int)$_GET['page'] : 1; // pruft ob in url page exestiert, wenn ja wird er in integer umgewandelt, wenn nein wird 1 gesetzt also erste seite
+            $page = isset($_GET['page']) ? (int)$_GET['page'] : 1; // pruft ob in url page exestiert (page ist in fetch definiert), wenn ja wird er in integer umgewandelt, wenn nein wird 1 gesetzt also erste seite
             $limit = isset($_GET['limit']) ? (int)$_GET['limit'] : 5; // pruft ob in url limit exestiert , wenn ja wird diese zahl genommen, wenn nein wird 5 genommen
-            $offset = ($page - 1) * $limit; // berechnet wie viele zeilen man überspringen muss bevor die datenbank mit dem anzeigen beginnt
+            $offset = ($page - 1) * $limit; // berechnet wie viele zeilen ligne man überspringen muss bevor die datenbank mit dem anzeigen beginnt
 
             $countStmt = $pdo->query("SELECT COUNT(*) FROM matchs"); // zaehlt wie viele matches in der datenbank sind 
             $totalMatchs = (int)$countStmt->fetchColumn(); 
-            $totalPages = ceil($totalMatchs / $limit); // totale match durch limit also 5 teilen und man nekommt die anzahl des wie viele seite es sind. ceil rundet nach oben
+            $totalPages = ceil($totalMatchs / $limit); // totale match durch limit also 5 teilen und man bekommt die anzahl wie viele seiten es sind. ceil rundet nach oben
 
-            $stmt = $pdo->prepare("SELECT * FROM matchs ORDER BY date_match DESC LIMIT :limit OFFSET :offset"); // holt die daten aus der datenbank und gibt sie als array zuruck, neueste zeurst
-            $stmt->bindValue(':limit', $limit, PDO::PARAM_INT); // bindValue() setzt den konkreten wert fuer ? platzhalte von erste zeile ein. PDO::PARAM_INT sagt es handelt sich um ein integer
+            $stmt = $pdo->prepare("SELECT * FROM matchs ORDER BY date_match DESC LIMIT :limit OFFSET :offset"); // neueste zeurst
+            $stmt->bindValue(':limit', $limit, PDO::PARAM_INT); // bindValue() setzt den konkreten wert fuer ? platzhalter von erste zeile ein. PDO::PARAM_INT sagt es handelt sich um ein integer
             $stmt->bindValue(':offset', $offset, PDO::PARAM_INT); 
             $stmt->execute();
-            $matchs = $stmt->fetchAll(PDO::FETCH_ASSOC); //  holt alle Z=zeilen aus dem ergebnisset und gibt sie als array zuruck
+            $matchs = $stmt->fetchAll(PDO::FETCH_ASSOC); //  holt alle zeilen aus dem ergebnisse und gibt sie als array zuruck
 
             echo json_encode([
                 'matchs' => $matchs,

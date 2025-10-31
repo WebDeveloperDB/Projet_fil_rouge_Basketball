@@ -13,8 +13,8 @@ function afficherMatchs() {
     .then(res => res.json())  // nimmt die daten von php undwandelt json in js array/objekt um
     .then(data => {  //data ist jetzt das objekt das die api geschickt hat 
     
-      const matchs = data.matchs; // aus api_matchs.php datei alle matchs der aktuellen seite
-      totalPages = data.totalPages; // aus api_matchs.php datei merkt sich wie viele seiten es insgesamt gibt
+      const matchs = data.matchs; // mit data auf matchsaus api_matchs.php zugreifen, alle matchs der aktuellen seite holen
+      totalPages = data.totalPages; // hier das selbe um wie viele seiten es insgesamt gibt zu holen
 
       container.innerHTML = ""; 
 
@@ -92,9 +92,9 @@ form.addEventListener("submit", e => {
     headers: { "Content-Type": "application/json" },  // sagen das ich json schicke
     body: JSON.stringify(match)  // json daten an php schicken. enthält das objekt match aber in textform stringify
   })
-    .then(res => res.json())   // antwort in array umwandeln
+    .then(res => res.json())  
     .then(() => {
-      form.reset();  // formular leeren
+      form.reset();  
       afficherMatchs();  
     })
     .catch(err => console.error("Erreur ajout:", err));

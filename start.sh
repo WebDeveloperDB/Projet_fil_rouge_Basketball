@@ -8,6 +8,7 @@ BRANCH="develop"
 
 
 
+
 # prüft ob der xammp ordner existiert 
 # if [ ! -d "$XAMPP_PATH" ]; then
  # echo "XAMPP introuvable à $XAMPP_PATH"
